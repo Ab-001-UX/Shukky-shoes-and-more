@@ -40,9 +40,9 @@ router.post('/register', authLimiter, async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 12)
 
     // Check if this email should be an admin automatically
-    const adminEmailsStr = process.env.ADMIN_EMAIL || 'adetomiwaabimbola@gmail.com'
-    const adminEmails = adminEmailsStr.split(',').map(e => e.trim().toLowerCase())
-    const isMasterAdmin = adminEmails.includes(email.toLowerCase())
+    const adminEmailsStr = process.env.ADMIN_EMAIL || 'shukkyshoes@gmail.com,adetomiwaabimbola@gmail.com'
+    const adminEmails = adminEmailsStr.split(',').map(e => e.trim().toLowerCase()).filter(Boolean)
+    const isMasterAdmin = adminEmails.includes(email.trim().toLowerCase())
     
     const user = await prisma.user.create({
       data: {
@@ -97,6 +97,17 @@ router.post('/login', authLimiter, async (req, res) => {
     if (!isValid) {
       console.log('[Login] Invalid password for: %s', sanitizeLogInput(email))
       return res.status(401).json({ success: false, message: 'Incorrect password. Please try again.' })
+    }
+
+    const adminEmailsStr = process.env.ADMIN_EMAIL || 'shukkyshoes@gmail.com,adetomiwaabimbola@gmail.com'
+    const adminEmails = adminEmailsStr.split(',').map(e => e.trim().toLowerCase()).filter(Boolean)
+    const shouldBeAdmin = adminEmails.includes(user.email.toLowerCase())
+    if (shouldBeAdmin && user.role !== 'ADMIN') {
+      user.role = 'ADMIN'
+      await prisma.user.update({
+        where: { id: user.id },
+        data: { role: 'ADMIN' },
+      })
     }
 
     console.log(`[Login] Password valid, signing token...`)
