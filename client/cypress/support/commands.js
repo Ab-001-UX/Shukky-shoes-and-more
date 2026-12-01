@@ -16,7 +16,7 @@ Cypress.Commands.add('fillCheckoutForm', (details) => {
   
   if (details.method === 'RIDER') {
     cy.get('button').contains('Delivery by Rider').click()
-    cy.get('input[type="checkbox"]').check()
+    cy.get('#checkout-form input[type="checkbox"]').check()
     cy.get('#address').clear().type(details.address)
     cy.get('#city').clear().type(details.city)
     cy.get('#state').clear().type(details.state)
@@ -40,4 +40,6 @@ Cypress.Commands.add('fillCheckoutForm', (details) => {
   if (details.notes) {
     cy.get('#notes').clear().type(details.notes)
   }
+
+  cy.get('#policyAgreement').check()
 })

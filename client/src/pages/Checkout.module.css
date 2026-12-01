@@ -342,3 +342,20 @@
   gap: var(--space-4);
   border: 1px dashed var(--color-border);
 }
+
+.policyAgreement {
+  background-color: var(--color-surface-container);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-accent);
+  margin-bottom: var(--space-4);
+}
+
+.policyLink {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: underline;
+}

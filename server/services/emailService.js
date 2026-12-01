@@ -85,7 +85,7 @@ export async function sendAdminNotificationEmail(order) {
     `
 
     if (!resend) {
-      console.log('Resend API key missing. Would have sent admin notification to:', adminEmail)
+      console.log('Resend API key missing. Would have sent admin notification to:', adminEmails)
       return
     }
 

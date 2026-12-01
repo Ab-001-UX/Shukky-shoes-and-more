@@ -102,7 +102,8 @@ router.post('/webhook', verifyFlutterwaveWebhook, async (req, res) => {
             }
           }
 
-          // 4. Send email to admin only
+          // 4. Send buyer confirmation and admin notification emails
+          sendOrderConfirmationEmail(order).catch(err => console.error('[Email] Buyer confirmation failed:', err))
           sendAdminNotificationEmail(order).catch(err => console.error('[Email] Admin notification failed:', err))
           
           console.log(`[Webhook] Order ${order.id} fulfilled successfully`)
@@ -202,9 +203,9 @@ router.get('/verify/:orderId', optionalAuth, async (req, res) => {
           }
         }
 
-        // Send admin email (only reaches here if webhook hadn't processed it already)
-        const { sendAdminNotificationEmail } = await import('../services/emailService.js')
-        sendAdminNotificationEmail(order).catch(err => console.error('[Email] Failed:', err))
+        // Send buyer confirmation and admin notification emails (only reaches here if webhook hadn't processed it already)
+        sendOrderConfirmationEmail(order).catch(err => console.error('[Email] Buyer confirmation failed:', err))
+        sendAdminNotificationEmail(order).catch(err => console.error('[Email] Admin notification failed:', err))
 
         // Fetch updated order
         const updatedOrder = await prisma.order.findUnique({

@@ -21,7 +21,6 @@ export default function ProductDetail() {
   const [selectedColor, setSelectedColor] = useState(null)
   const [selectedSize, setSelectedSize] = useState(null)
   const [sizeHint, setSizeHint] = useState(null)
-  const [agreedToPolicies, setAgreedToPolicies] = useState(false)
   
   const addItem = useCartStore(state => state.addItem)
   const showToast = useToastStore(state => state.showToast)
@@ -110,15 +109,13 @@ export default function ProductDetail() {
 
   const needsColor = hasColors && !selectedColor && product.colors.length > 1
   const needsSize = hasSizes && !selectedSize
-  const needsAgreement = !agreedToPolicies
   
-  const canAdd = !isOutOfStock && !needsColor && !needsSize && !needsAgreement
+  const canAdd = !isOutOfStock && !needsColor && !needsSize
 
   function getCTALabel(isProcessing) {
     if (isOutOfStock) return 'Out of Stock'
     if (needsColor) return 'Select a Color'
     if (needsSize) return 'Select a Size'
-    if (needsAgreement) return 'Agree to Policies'
     if (isProcessing) return 'Processing...'
     return null
   }
@@ -250,7 +247,7 @@ export default function ProductDetail() {
               </div>
             )}
 
-            {/* Policy Summary & Mandatory Agreement */}
+            {/* Policy Summary */}
             <div className={styles.policySummary}>
               <div className={styles.policyHeader}>
                 <ShieldCheck size={18} className={styles.policyIcon} />
@@ -270,15 +267,6 @@ export default function ProductDetail() {
                   <span>No replacement for items returned with damage.</span>
                 </div>
               </div>
-              
-              <label className={styles.agreementCheckbox}>
-                <input 
-                  type="checkbox" 
-                  checked={agreedToPolicies} 
-                  onChange={(e) => setAgreedToPolicies(e.target.checked)}
-                />
-                <span>I have read and agree to all store policies.</span>
-              </label>
               
               <Link to="/info" className={styles.viewFullPolicies}>View Full Policies</Link>
             </div>

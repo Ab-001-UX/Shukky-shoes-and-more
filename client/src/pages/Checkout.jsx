@@ -31,6 +31,7 @@ export default function Checkout() {
     notes: ''
   })
   const [agreedToFee, setAgreedToFee] = useState(false)
+  const [agreedToPolicies, setAgreedToPolicies] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState(null)
 
@@ -58,6 +59,11 @@ export default function Checkout() {
     
     if (formData.method === 'RIDER' && !agreedToFee) {
       setError('Please agree to pay the delivery fee to continue.')
+      return
+    }
+
+    if (!agreedToPolicies) {
+      setError('Please read and agree to the store policies to continue.')
       return
     }
 
@@ -453,11 +459,28 @@ export default function Checkout() {
               <span>Total</span>
               <span className={styles.totalAmount}>{formatPrice(total)}</span>
             </div>
+
+            <div className={styles.policyAgreement}>
+              <label htmlFor="policyAgreement" className={styles.checkboxLabel}>
+                <input
+                  id="policyAgreement"
+                  type="checkbox"
+                  checked={agreedToPolicies}
+                  onChange={(e) => setAgreedToPolicies(e.target.checked)}
+                />
+                <span>
+                  I have read and agree to all store policies (48-hour complaint window, no exchange or stockpiling).
+                </span>
+              </label>
+              <Link to="/info" className={styles.policyLink}>
+                View full policies
+              </Link>
+            </div>
             
             <button 
               type="submit" 
               form="checkout-form" 
-              disabled={isSubmitting} 
+              disabled={isSubmitting || !agreedToPolicies} 
               className={styles.payBtn}
             >
               {isSubmitting ? (
